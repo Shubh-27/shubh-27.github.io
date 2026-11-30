@@ -30,41 +30,10 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Shubh Thakkar',
-    jobTitle: 'Backend Software Engineer / .NET Developer',
-    url: baseUrl,
-    email: 'mailto:sthakkar2705@gmail.com',
-    image: 'https://shubh-27.github.io/og-image.png',
-    sameAs: [
-      'https://github.com/Shubh-27',
-      'https://linkedin.com/in/shubh-thakkar',
-    ],
-    knowsAbout: [
-      'C#',
-      '.NET 8',
-      'ASP.NET Core Web API',
-      'SQL Server',
-      'Query Optimization',
-      'Azure App Service',
-      'Azure Durable Functions',
-      'PostgreSQL',
-      'React',
-      'Next.js',
-      'RAG Architecture',
-    ],
-  };
-
   return (
     <html lang="en" className={`${ibmPlexSans.variable} ${ibmPlexMono.variable}`} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -81,6 +50,9 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className={ibmPlexSans.className}>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         {children}
 
         {/* Only load analytics & tracking in production to avoid polluting localhost data */}

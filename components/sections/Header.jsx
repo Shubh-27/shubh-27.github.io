@@ -1,15 +1,19 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 import { useScrollDirection, useScrollSpy } from '@/lib/hooks';
 
 const NAV_SECTIONS = ['capabilities', 'experience', 'featured-projects', 'contact'];
 
 export default function Header({ brand }) {
+  const pathname = usePathname();
+  const isHomePage = pathname === '/';
   const [isNavOpen, setIsNavOpen] = useState(false);
   const { isVisible, isScrolled } = useScrollDirection({ isLocked: isNavOpen });
-  const [activeSection, setActiveSection] = useScrollSpy(NAV_SECTIONS);
+  const [activeSection, setActiveSection] = useScrollSpy(NAV_SECTIONS, 150, isHomePage);
 
   const toggleNav = () => {
     setIsNavOpen((prev) => !prev);
@@ -20,10 +24,10 @@ export default function Header({ brand }) {
   };
 
   const navLinks = [
-    { label: 'Skills', href: '#capabilities' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Projects', href: '#featured-projects' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Skills', href: '/#capabilities', sectionId: 'capabilities' },
+    { label: 'Experience', href: '/#experience', sectionId: 'experience' },
+    { label: 'Projects', href: '/#featured-projects', sectionId: 'featured-projects' },
+    { label: 'Contact', href: '/#contact', sectionId: 'contact' },
   ];
 
   return (
@@ -32,30 +36,31 @@ export default function Header({ brand }) {
       role="banner"
     >
       <nav className="wrap" aria-label="Main Navigation">
-        <a href="#overview" className="nav-brand-link" onClick={closeNav}>
+        <Link href="/#overview" className="nav-brand-link" onClick={closeNav}>
           <div className="nav-name">
             {brand.name}
           </div>
-        </a>
+        </Link>
 
         <div className="nav-right">
           <ul className={`nav-links ${isNavOpen ? 'open' : ''}`} id="navLinks">
             {navLinks.map((link) => {
-              const sectionId = link.href.replace('#', '');
-              const isActive = activeSection === sectionId;
+              const isActive = isHomePage && activeSection === link.sectionId;
               return (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     onClick={() => {
-                      setActiveSection(sectionId);
+                      if (isHomePage) {
+                        setActiveSection(link.sectionId);
+                      }
                       closeNav();
                     }}
                     className={isActive ? 'active' : ''}
-                    aria-current={isActive ? 'page' : undefined}
+                    aria-current={isActive ? 'location' : undefined}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               );
             })}

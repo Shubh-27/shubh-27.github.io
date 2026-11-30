@@ -154,50 +154,53 @@ export const personalProject = {
   domain: 'Desktop Financial Management · Offline Ledger & Subprocess Architecture',
   role: 'Solo Architect & Developer',
   period: 'Open Source · GitHub',
-  testMetric: '127 Passing Tests (2s)',
+  testMetric: '188+ Passing Tests',
   technologies: [
     '.NET 10',
     'C# 13',
     'React 19',
+    'TypeScript',
     'Electron 33',
     'SQLite',
     'xUnit & Moq',
     'Tailwind CSS v4',
     'Zustand 5',
     'TanStack Table',
+    'ClosedXML',
   ],
   summary:
-    'Cross-platform desktop personal finance application built with an ASP.NET Core (.NET 10 / C# 13) backend subprocess, React 19 UI, offline SQLite storage, instant balance recalculation, and 127 automated xUnit/Moq tests.',
+    'Cross-platform desktop and PWA personal finance application built with an ASP.NET Core (.NET 10 / C# 13) backend subprocess, React 19 + TypeScript UI, offline SQLite storage, local-only bank statement import profiles, and 188+ automated xUnit/Moq tests.',
   highlights: [
     {
-      label: 'Subprocess Architecture:',
-      text: 'Electron 33 shell hosts React 19 UI and boots ASP.NET Core (.NET 10 / C# 13) backend as a native subprocess over local IPC.',
+      label: 'Subprocess & PWA Architecture:',
+      text: 'Electron 33 shell hosts the React 19 UI and boots ASP.NET Core (.NET 10 / C# 13) over local IPC, alongside a mobile-responsive PWA web build.',
     },
     {
-      label: 'High-Speed Ledger:',
-      text: 'TanStack Table data grid with multi-column sorting, search filtering, Zustand 5 store, and offline SQLite persistence.',
+      label: 'Statement Import & Export:',
+      text: 'Versioned CSV/XLS/XLSX import profiles parse statements locally with PII masking (account numbers, PANs, phones, emails), paired with ClosedXML multi-account Excel and Zip exports.',
     },
     {
       label: 'Automated Test Suite:',
-      text: '127 passing xUnit & Moq tests running in ~2s across controllers, services, repositories, validators, and migrations.',
+      text: '188+ passing xUnit & Moq unit and integration tests covering controllers, services, repositories, validators, and EF Core migrations.',
     },
   ],
   ownership: [
-    'Architected the desktop application where an Electron 33 shell hosts the React 19 UI and orchestrates the ASP.NET Core (.NET 10) backend API as a native subprocess over local IPC.',
-    'Implemented a high-performance data grid supporting multi-column sorting, search filtering, and optimistic state management with offline SQLite persistence.',
-    'Engineered cross-platform packaging with automated GitHub Releases updates and built an automated test suite achieving 127 passing unit and integration tests in ~2 seconds.',
+    'Architected the desktop application where an Electron 33 shell hosts the React 19 + TypeScript UI and orchestrates the ASP.NET Core (.NET 10) backend API as a native subprocess over local IPC, plus a mobile-responsive PWA mode via vite-plugin-pwa.',
+    'Built versioned bank statement import profiles (CSV, XLS, XLSX) with local-only parsing and automatic PII masking for account numbers, PANs, phone numbers, and emails in saved samples and signatures.',
+    'Implemented a high-performance TanStack Table ledger with multi-column sorting, multi-select description and status filtering, fast-entry keyboard shortcuts, smart description autocomplete, and ClosedXML multi-account Excel and Zip export.',
+    'Engineered cross-platform packaging (Windows NSIS installer, zero-install portable mode with dynamic database path detection, and macOS DMG/ZIP), GitHub Actions release automation with electron-updater, and 188+ automated xUnit & Moq tests.',
   ],
   architecture:
-    'Desktop subprocess architecture: Electron 33 shell hosting a React 19 SPA communicating with a local ASP.NET Core (.NET 10 / C# 13) backend subprocess running EF Core 10 with SQLite.',
+    'Desktop subprocess and PWA architecture: Electron 33 shell hosting a React 19 + TypeScript SPA communicating over HTTP REST with a local ASP.NET Core (.NET 10 / C# 13) backend subprocess running EF Core 10 with SQLite, plus a vite-plugin-pwa web build for mobile access.',
   challenges:
-    'Managing native subprocess lifecycles across operating systems, handling local IPC communication, and achieving high-speed recalculation on extensive multi-account ledgers.',
+    'Managing native subprocess lifecycles and database path resolution across Windows (NSIS/portable) and macOS builds, parsing varied bank statement formats locally without storing sensitive raw files, and keeping multi-account recalculations and exports fast.',
   outcomes:
-    'Delivered an offline-first desktop personal finance platform with sub-second recalculation and 127 passing automated tests covering controllers, repositories, and migrations.',
+    'Delivered an offline-first personal finance manager with sub-second ledger recalculation, privacy-preserving statement imports, automated GitHub Releases updates, and 188+ passing automated tests covering controllers, repositories, validators, and migrations.',
   technicalNotes:
-    'Source code and test suite publicly available on GitHub (https://github.com/Shubh-27/cashbook). Test suite verifies database migrations, validation rules, and repository transactions.',
+    'Source code and test suite publicly available on GitHub (https://github.com/Shubh-27/cashbook). Includes point-in-time SQLite backup/restore, FluentValidation request validation, and ClosedXML workbook generation.',
 };
 
-// Unified master array for modal lookups, URL hash syncing, and global references
+// Unified master array for static route generation, lookups, and global references
 export const projects = [
   ...featuredProjects,
   personalProject,

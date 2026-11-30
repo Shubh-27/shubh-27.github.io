@@ -11,7 +11,7 @@ The site is built with **Next.js (App Router)** as a static export, featuring a 
 - **Framework**: [Next.js 14](https://nextjs.org/) (App Router, JavaScript) configured for static HTML/CSS/JS export (`output: 'export'`)
 - **UI & Styling**: Modular CSS design system in `styles/` with CSS custom properties (tokens, base layout, components, and section styles) and zero runtime CSS overhead
 - **Typography**: Self-hosted Google Fonts (`IBM Plex Sans` and `IBM Plex Mono` via `next/font/google`)
-- **SEO & Metadata**: Next.js Metadata API with OpenGraph cards, Twitter preview cards, and Schema.org JSON-LD Person structured data
+- **SEO & Metadata**: Next.js Metadata API with OpenGraph cards, Twitter preview cards, and Schema.org `Person` and `SoftwareApplication` / `SoftwareSourceCode` JSON-LD structured data
 - **Analytics**: Google Analytics 4 (gtag) and Microsoft Clarity integrated with privacy-aware loading
 - **Hosting & CI/CD**: GitHub Pages deployed automatically via GitHub Actions (`.github/workflows/deploy.yml`)
 
@@ -78,9 +78,10 @@ Automated deployment is handled by `.github/workflows/deploy.yml` on every push 
 
 Built following Clean Architecture and `/codebase-design` principles:
 
-- **`lib/content/`**: Content access seam providing typed repository functions (`getProjectById`, `getFeaturedProjects`, etc.) to isolate UI from raw data.
-- **`lib/hooks/`**: Reusable browser interaction adapters (`useScrollSpy`, `useScrollDirection`, `useClipboard`, `useHashParam`).
-- **`components/ui/`**: Deep, accessible UI primitives (`Modal.jsx`, `ThemeToggle.jsx`, `BackToTop.jsx`).
+- **`app/projects/[id]/`**: Statically exported project detail pages (`generateStaticParams`, `noindex` on confidential case studies).
+- **`lib/content/`**: Content access seam providing typed repository functions (`getAllProjects`, `getProjectById`) to isolate UI from raw data.
+- **`lib/hooks/`**: Reusable browser interaction adapters (`useScrollSpy`, `useScrollDirection`, `useClipboard`).
+- **`components/ui/`**: Deep, accessible UI primitives (`ThemeToggle.jsx`, `BackToTop.jsx`, `LegacyHashRedirect.jsx`).
 - **`components/sections/`**: Presentational domain views assembling sections.
 - **`styles/`**: Modularized CSS design system (`tokens.css`, `base.css`, `components.css`, `sections.css`).
 - **`content/`**: Raw domain records (projects, experience, impact stats, skills, articles, site configuration).

@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export default function PersonalProject({ project }) {
   if (!project) return null;
 
@@ -66,13 +68,13 @@ export default function PersonalProject({ project }) {
             ))}
           </div>
           <div className="personal-cta-buttons">
-            <a
-              href={`#/project/${project.id}`}
+            <Link
+              href={`/projects/${project.id}/`}
               className="btn-details"
               aria-label={`Inspect Architecture & Tests for ${project.title}`}
             >
               Inspect Architecture & Tests ↗
-            </a>
+            </Link>
           </div>
         </div>
       </div>

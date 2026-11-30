@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export default function FeaturedProjects({ projects }) {
   const featured = projects.filter((p) => p.featured);
 
@@ -49,13 +51,13 @@ export default function FeaturedProjects({ projects }) {
                   </span>
                 ))}
               </div>
-              <a
-                href={`#/project/${project.id}`}
+              <Link
+                href={`/projects/${project.id}/`}
                 className="btn-details"
                 aria-label={`Inspect Architecture & SQL for ${project.title}`}
               >
                 Inspect Architecture & SQL ↗
-              </a>
+              </Link>
             </div>
           </article>
         ))}
