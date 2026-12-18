@@ -669,6 +669,10 @@
   padding: 32px;
 }
 
+.experience-card + .experience-card {
+  margin-top: 24px;
+}
+
 @media (max-width: 640px) {
   .experience-card {
     padding: 20px 16px;

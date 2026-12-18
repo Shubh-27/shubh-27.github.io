@@ -25,7 +25,15 @@ export default function Hero({ hero }) {
       </div>
 
       <div className="hero-actions">
-        <a href={hero.cta.primary.href} className="btn btn-primary">
+        <a
+          href={hero.cta.resume.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-primary"
+        >
+          {hero.cta.resume.label} ↓
+        </a>
+        <a href={hero.cta.primary.href} className="btn btn-secondary">
           {hero.cta.primary.label}
         </a>
         {hero.cta.linkedin && (
@@ -46,14 +54,11 @@ export default function Hero({ hero }) {
         >
           {hero.cta.github.label} ↗
         </a>
-        <a
-          href={hero.cta.resume.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-secondary"
-        >
-          {hero.cta.resume.label} ↓
-        </a>
+        {hero.cta.contact && (
+          <a href={hero.cta.contact.href} className="btn btn-secondary">
+            {hero.cta.contact.label}
+          </a>
+        )}
       </div>
     </section>
   );

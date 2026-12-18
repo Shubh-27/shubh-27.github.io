@@ -1,4 +1,14 @@
 export const experienceData = {
+  recent: {
+    role: 'Independent Development',
+    period: 'January 2026 – Present',
+    summary:
+      'Building CashBook, a cross-platform personal finance application, while exploring contract and freelance opportunities. Now seeking a full-time backend, full-stack, or AI/RAG engineering role.',
+    points: [
+      'Built CashBook with a .NET 10 / C# backend, React and TypeScript UI, and offline SQLite storage.',
+      'Implemented local bank statement import and export, with 188+ automated xUnit and Moq tests.',
+    ],
+  },
   company: 'Prioxis Technologies',
   companyNote: 'Formerly HypeTeq Software',
   role: 'Software Developer',
@@ -27,7 +37,7 @@ export const experienceData = {
     },
     {
       stage: '4. Architecture, SQL Optimization & Production Delivery',
-      timeframe: 'Current & Recent',
+      timeframe: 'Later Tenure',
       description:
         'Architected 8+ projects (.NET Web API, MVC, microservices, React/Next.js). Profiled and optimized queries on multi-million-row datasets down to a steady 3–4 seconds, eliminating timeouts and running dynamic BI aggregations in ~2s. Diagnosed production issues using Azure Monitor and Application Insights, and built serverless RAG pipelines with Azure Durable Functions.',
     },

@@ -5,11 +5,28 @@ export default function Experience({ experience }) {
         <div>
           <h2>Professional Experience</h2>
           <p className="section-subhead">
-            Continuous tenure at Prioxis Technologies progressing from feature development to architecture ownership.
+            From feature development to architecture ownership at Prioxis Technologies, followed by independent product development in 2026.
           </p>
         </div>
-        <span className="count">Aug 2022 – Dec 2025</span>
+        <span className="count">2022 – Present</span>
       </div>
+
+      {experience.recent && (
+        <div className="experience-card">
+          <div className="exp-main-header">
+            <div className="exp-title-block">
+              <h3 className="exp-role">{experience.recent.role}</h3>
+            </div>
+            <div className="exp-period-badge">{experience.recent.period}</div>
+          </div>
+          <p className="exp-summary">{experience.recent.summary}</p>
+          <ul className="achievements-list">
+            {experience.recent.points.map((item, idx) => (
+              <li key={idx}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="experience-card">
         <div className="exp-main-header">

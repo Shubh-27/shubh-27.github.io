@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 import { useScrollDirection, useScrollSpy } from '@/lib/hooks';
 
-const NAV_SECTIONS = ['capabilities', 'experience', 'featured-projects', 'contact'];
+const NAV_SECTIONS = ['experience', 'featured-projects', 'capabilities', 'contact'];
 
 export default function Header({ brand }) {
   const pathname = usePathname();
@@ -24,9 +24,9 @@ export default function Header({ brand }) {
   };
 
   const navLinks = [
-    { label: 'Skills', href: '/#capabilities', sectionId: 'capabilities' },
     { label: 'Experience', href: '/#experience', sectionId: 'experience' },
     { label: 'Projects', href: '/#featured-projects', sectionId: 'featured-projects' },
+    { label: 'Skills', href: '/#capabilities', sectionId: 'capabilities' },
     { label: 'Contact', href: '/#contact', sectionId: 'contact' },
   ];
 

@@ -60,12 +60,12 @@ export default function Home() {
       <Header brand={siteContent.brand} />
       <main id="main-content">
         <Hero hero={siteContent.hero} />
-        <About about={siteContent.about} />
-        <ImpactStats stats={impactStats} />
-        <CapabilityGrid capabilities={capabilities} />
         <Experience experience={experienceData} />
         <FeaturedProjects projects={featuredProjects} />
         <PersonalProject project={personalProject} />
+        <About about={siteContent.about} />
+        <ImpactStats stats={impactStats} />
+        <CapabilityGrid capabilities={capabilities} />
         <TechnicalArticles articles={technicalArticles} />
         <Contact contact={siteContent.contact} />
       </main>
